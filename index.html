@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#D12053">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>বিকাশ লোন ট্র্যাকার প্রো</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .bkash-pink { color: #D12053; }
+        .bg-bkash-pink { background-color: #D12053; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        @keyframes highlightPulse {
+            0% { background-color: #fffbeb; transform: scale(1); box-shadow: 0 0 0 0 rgba(209, 32, 83, 0); }
+            50% { background-color: #fef3c7; transform: scale(1.03); box-shadow: 0 0 30px 5px rgba(251, 191, 36, 0.5); border-color: #D12053; }
+            100% { background-color: #fffbeb; transform: scale(1); box-shadow: 0 0 0 0 rgba(209, 32, 83, 0); }
+        }
+        .inst-highlight {
+            animation: highlightPulse 1s ease-in-out infinite;
+            border: 3px solid #D12053 !important;
+            position: relative;
+            z-index: 50;
+        }
+        * { transition: background-color 0.2s ease, transform 0.1s ease; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <!-- Version busting script to handle build deployment issues -->
+    <script type="module" src="./index.tsx?v=1.1.2"></script>
+    <script>
+        const CURRENT_VERSION = '1.1.2';
+        const savedVersion = localStorage.getItem('app_version');
+        
+        if (savedVersion !== CURRENT_VERSION) {
+            console.log('New version detected: ' + CURRENT_VERSION);
+            localStorage.setItem('app_version', CURRENT_VERSION);
+            
+            // Clean caches aggressively
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    for (let name of names) caches.delete(name);
+                });
+            }
+            
+            // Force hard reload to get latest Vercel build
+            window.location.reload(true);
+        }
+        
+        // Unregister any old service workers to fix origin/cache errors
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(regs => {
+                for(let reg of regs) reg.unregister();
+            });
+        }
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
